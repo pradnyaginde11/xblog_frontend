@@ -1,0 +1,4 @@
+import React,{useEffect,useState} from 'react';import api,{errorText} from '../services/api';import PostCard from '../components/PostCard';
+export default function Admin(){const [posts,setPosts]=useState([]),[error,setError]=useState('');useEffect(()=>{api.get('/posts/admin/all').then(({data})=>setPosts(data)).catch(e=>setError(errorText(e)))},[]);
+ async function remove(p){if(!window.confirm('Delete post?'))return;try{await api.delete(`/posts/${p._id}`);setPosts(old=>old.filter(x=>x._id!==p._id))}catch(e){setError(errorText(e))}}
+ return <section className="section"><h1>Admin Dashboard</h1><p className="muted">Manage all community posts.</p>{error&&<p className="error">{error}</p>}<div className="postgrid">{posts.map(p=><PostCard key={p._id} post={p} actions={()=> <button className="danger small" type="button" onClick={()=>remove(p)}>Delete</button>}/>)}</div></section>}

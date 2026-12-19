@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const c = require('../controllers/userController');
+const { optionalAuth, requireAuth } = require('../middleware/auth');
+const { asyncHandler } = require('../utils/helpers');
+router.use(optionalAuth);
+router.get('/me', requireAuth, asyncHandler(c.me));
+router.put('/me', requireAuth, asyncHandler(c.updateMe));
+router.get('/me/posts', requireAuth, asyncHandler(c.myPosts));
+router.get('/:id', asyncHandler(c.getById));
+module.exports = router;
